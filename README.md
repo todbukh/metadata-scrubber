@@ -17,3 +17,33 @@ This project:
 | `results/`  | Aggregated / redacted results                           |
 | `samples/`  | Small hand-made sample files for demos and tests        |
 | `tests/`    | Automated tests                                         |
+
+## Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+brew install exiftool qpdf mat2
+brew install --cask libreoffice   # provides `soffice` for headless use
+```
+
+## Installed versions
+
+Recorded on 2026-11-15 (macOS 26, Apple Silicon).
+
+| Tool / package | Version  |
+|----------------|----------|
+| Python         | 3.14.7   |
+| lxml           | 6.1.3    |
+| pikepdf        | 10.18.1  |
+| PyMuPDF        | 2.1      |
+| Pillow         | 13.0.0   |
+| pandas         | 3.1.1    |
+| matplotlib     | 3.11.2   |
+| pytest         | 9.2.0    |
+| exiftool       | 13.55    |
+| mat2           | 0.15.0   |
+| qpdf           | 12.4.2   |
+| LibreOffice    | 26.8.3.1 |
