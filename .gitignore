@@ -1,0 +1,28 @@
+# Downloaded documents — never commit (may contain personal information)
+corpus/
+
+# Raw scan output that may contain personal information.
+# Only aggregated / redacted results belong in results/.
+results/raw/
+*.raw.json
+*.raw.jsonl
+*.raw.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
