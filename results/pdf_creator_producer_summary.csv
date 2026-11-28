@@ -1,0 +1,241 @@
+group,field,rank,family,pdfs,share
+all,creator,1,(empty),1468330,0.1746
+all,creator,2,microsoft word,1058096,0.1258
+all,creator,3,adobe indesign,442402,0.0526
+all,creator,4,pscript5.dll version,387970,0.0461
+all,creator,5,acrobat pdfmaker for word,260528,0.0310
+all,creator,6,acrobat distiller,208443,0.0248
+all,creator,7,adobe indesign cc,206710,0.0246
+all,creator,8,microsoft word for microsoft,184978,0.0220
+all,creator,9,word,175748,0.0209
+all,creator,10,microsoft office word,168454,0.0200
+all,creator,11,adobe indesign cs6,124787,0.0148
+all,creator,12,microsoft excel,106348,0.0126
+all,creator,13,writer,101855,0.0121
+all,creator,14,pdfcreator version,87355,0.0104
+all,creator,15,wkhtmltopdf,82249,0.0098
+all,creator,16,microsoft powerpoint,75863,0.0090
+all,creator,17,adobe illustrator,71067,0.0084
+all,creator,18,adobe acrobat,68996,0.0082
+all,creator,19,microsoft word for office,66335,0.0079
+all,creator,20,pages,54433,0.0065
+all,creator,21,acrobat distiller for macintosh,50716,0.0060
+all,creator,22,adobe illustrator cc,46903,0.0056
+all,creator,23,canva,45863,0.0055
+all,creator,24,microsoft publisher,45829,0.0054
+all,creator,25,acrobat pdfmaker für word,43909,0.0052
+all,creator,26,adobe indesign cs5.,43184,0.0051
+all,creator,27,quarkxpress,41805,0.0050
+all,creator,28,adobe indesign cs5,41805,0.0050
+all,creator,29,acrobat,41294,0.0049
+all,creator,30,pdf24 creator,36732,0.0044
+all,creator,31,pdfcreator,35386,0.0042
+all,creator,32,latex with hyperref package,33367,0.0040
+all,creator,33,adobe indesign cs3,31698,0.0038
+all,creator,34,adobe indesign cs4,31476,0.0037
+all,creator,35,microsoft word für microsoft,31470,0.0037
+all,creator,36,appligent pdfharmony,28104,0.0033
+all,creator,37,pdfium,26393,0.0031
+all,creator,38,acrobat distiller for windows,25645,0.0030
+all,creator,39,mozilla/ applewebkit/ chrome/ safari/,25506,0.0030
+all,creator,40,tex,25334,0.0030
+all,producer,1,adobe pdf library,1381571,0.1643
+all,producer,2,microsoft word,944609,0.1123
+all,producer,3,(empty),622633,0.0740
+all,producer,4,acrobat distiller,478891,0.0569
+all,producer,5,gpl ghostscript,263548,0.0313
+all,producer,6,mac os x quartz pdfcontext,193563,0.0230
+all,producer,7,microsoft word for microsoft,180912,0.0215
+all,producer,8,microsoft: print to pdf,160121,0.0190
+all,producer,9,microsoft office word,154813,0.0184
+all,producer,10,macos version quartz pdfcontext,142270,0.0169
+all,producer,11,mpdf,119466,0.0142
+all,producer,12,microsoft excel,104566,0.0124
+all,producer,13,tcpdf,94402,0.0112
+all,producer,14,qt,88386,0.0105
+all,producer,15,microsoft powerpoint,75063,0.0089
+all,producer,16,acrobat pdfmaker for word,67448,0.0080
+all,producer,17,microsoft word for office,64439,0.0077
+all,producer,18,libreoffice,62514,0.0074
+all,producer,19,fpdf,61468,0.0073
+all,producer,20,pdftex,56713,0.0067
+all,producer,21,ilovepdf,52283,0.0062
+all,producer,22,corel pdf engine version,50717,0.0060
+all,producer,23,itext by 1t3xt,46791,0.0056
+all,producer,24,microsoft publisher,45180,0.0054
+all,producer,25,adobe acrobat image conversion plug-in,43607,0.0052
+all,producer,26,canva,42418,0.0050
+all,producer,27,quarkxpress,40379,0.0048
+all,producer,28,prince,33882,0.0040
+all,producer,29,pdfcreator,33605,0.0040
+all,producer,30,www.ilovepdf.com,32625,0.0039
+all,producer,31,microsoft word für microsoft,31091,0.0037
+all,producer,32,heights pdf optimization shell,28662,0.0034
+all,producer,33,framemaker,27847,0.0033
+all,producer,34,openoffice,26730,0.0032
+all,producer,35,adobe acrobat paper capture plug-in,26583,0.0032
+all,producer,36,adobe acrobat pro,26498,0.0032
+all,producer,37,adobe photoshop for windows -- image conversion plug-in,25716,0.0031
+all,producer,38,pdfium,25591,0.0030
+all,producer,39,acrobat distiller for macintosh,25584,0.0030
+all,producer,40,tcpdf .000_php4,24238,0.0029
+gov,creator,1,acrobat pdfmaker for word,31679,0.1540
+gov,creator,2,(empty),30439,0.1480
+gov,creator,3,microsoft word,21038,0.1023
+gov,creator,4,pscript5.dll version,14846,0.0722
+gov,creator,5,microsoft word for microsoft,6489,0.0315
+gov,creator,6,microsoft word for office,4914,0.0239
+gov,creator,7,adobe indesign,4643,0.0226
+gov,creator,8,"federal digital system, u. s. government publishing office",3340,0.0162
+gov,creator,9,adobe indesign cc,2938,0.0143
+gov,creator,10,printserver170,2854,0.0139
+gov,creator,11,ah xsl formatter mr6 for windows,2642,0.0128
+gov,creator,12,microsoft office word,2593,0.0126
+gov,creator,13,adobe acrobat pro dc,2102,0.0102
+gov,creator,14,microsoft reporting services,2084,0.0101
+gov,creator,15,word,2065,0.0100
+gov,creator,16,esri arcmap,1942,0.0094
+gov,creator,17,"reportmill , build: sep- - , jvm: -b01",1871,0.0091
+gov,creator,18,xerox workcentre,1810,0.0088
+gov,creator,19,acrobat pdfmaker for powerpoint,1697,0.0082
+gov,creator,20,arbortext publishing engine,1598,0.0078
+gov,creator,21,adobe acrobat pro,1581,0.0077
+gov,creator,22,unknown,1492,0.0073
+gov,creator,23,adobe acrobat,1399,0.0068
+gov,creator,24,pdfcreator version,1278,0.0062
+gov,creator,25,acrobat pdfmaker for excel,1231,0.0060
+gov,creator,26,omnipage csdk,1216,0.0059
+gov,creator,27,paperport,1070,0.0052
+gov,creator,28,crystal reports,1068,0.0052
+gov,creator,29,quarkxpress,1054,0.0051
+gov,creator,30,aspose ltd.,1024,0.0050
+gov,creator,31,pop90,1016,0.0049
+gov,creator,32,microsoft publisher,1016,0.0049
+gov,creator,33,ah xsl formatter mr3 for windows,1012,0.0049
+gov,creator,34,adobe indesign cs6,959,0.0047
+gov,creator,35,wkhtmltopdf,920,0.0045
+gov,creator,36,microsoft powerpoint,896,0.0044
+gov,creator,37,microsoft excel,822,0.0040
+gov,creator,38,arbortext,803,0.0039
+gov,creator,39,docconverter http://www.activepdf.com,759,0.0037
+gov,creator,40,windows nt,678,0.0033
+gov,producer,1,adobe pdf library,40307,0.1959
+gov,producer,2,acrobat distiller,20975,0.1020
+gov,producer,3,(empty),19844,0.0965
+gov,producer,4,microsoft word,19195,0.0933
+gov,producer,5,microsoft word for microsoft,6254,0.0304
+gov,producer,6,microsoft word for office,4806,0.0234
+gov,producer,7,corel pdf engine version,4541,0.0221
+gov,producer,8,itext - itext group nv,3565,0.0173
+gov,producer,9,itext,2855,0.0139
+gov,producer,10,adobe acrobat paper capture plug-in,2645,0.0129
+gov,producer,11,antenna house pdf output library ); modified using itextsharp - itext group nv,2643,0.0128
+gov,producer,12,gpl ghostscript,2408,0.0117
+gov,producer,13,microsoft office word,2370,0.0115
+gov,producer,14,adobe acrobat pro dc paper capture plug-in,2126,0.0103
+gov,producer,15,microsoft reporting services pdf rendering extension,2075,0.0101
+gov,producer,16,adobe acrobat pro dc,1943,0.0094
+gov,producer,17,microsoft: print to pdf,1920,0.0093
+gov,producer,18,xerox workcentre,1613,0.0078
+gov,producer,19,macos version quartz pdfcontext,1442,0.0070
+gov,producer,20,adobe acrobat pro,1412,0.0069
+gov,producer,21,mac os x quartz pdfcontext,1367,0.0066
+gov,producer,22,adobe pdf scan library,1332,0.0065
+gov,producer,23,pdflib+pdi .3p4,1290,0.0063
+gov,producer,24,xep,1287,0.0063
+gov,producer,25,adobe acrobat pro paper capture plug-in,1262,0.0061
+gov,producer,26,itext by 1t3xt,1259,0.0061
+gov,producer,27,antenna house pdf output library ; modified using itextsharp - itext group nv,980,0.0048
+gov,producer,28,microsoft publisher,972,0.0047
+gov,producer,29,aspose.pdf for .net,949,0.0046
+gov,producer,30,qt,931,0.0045
+gov,producer,31,gpl ghostscript ; modified using itextsharp 1t3xt bvba,894,0.0043
+gov,producer,32,microsoft powerpoint,864,0.0042
+gov,producer,33,quarkxpress,858,0.0042
+gov,producer,34,adobe psl .3e for canon,823,0.0040
+gov,producer,35,microsoft excel,758,0.0037
+gov,producer,36,activepdf docconverter,754,0.0037
+gov,producer,37,powered by crystal,734,0.0036
+gov,producer,38,gnu ghostscript,698,0.0034
+gov,producer,39,pdflib+pdi .2p3,666,0.0032
+gov,producer,40,pfu pdf library,641,0.0031
+edu,creator,1,appligent pdfharmony,25632,0.1592
+edu,creator,2,appligent appendpdf pro,19741,0.1226
+edu,creator,3,(empty),17273,0.1073
+edu,creator,4,microsoft word,13535,0.0841
+edu,creator,5,acrobat pdfmaker for word,9849,0.0612
+edu,creator,6,pscript5.dll version,7599,0.0472
+edu,creator,7,word,4428,0.0275
+edu,creator,8,adobe indesign,4371,0.0271
+edu,creator,9,tex,3014,0.0187
+edu,creator,10,omnipage csdk,2738,0.0170
+edu,creator,11,microsoft excel,2360,0.0147
+edu,creator,12,latex with hyperref package,2286,0.0142
+edu,creator,13,adobe acrobat,2043,0.0127
+edu,creator,14,microsoft word for microsoft,1986,0.0123
+edu,creator,15,adobe indesign cc,1812,0.0113
+edu,creator,16,appligent apsetdocinfo,1689,0.0105
+edu,creator,17,microsoft office word,1635,0.0102
+edu,creator,18,adobe indesign cs6,1572,0.0098
+edu,creator,19,dvips copyright radical eye software,970,0.0060
+edu,creator,20,latex with hyperref,960,0.0060
+edu,creator,21,yale university library,943,0.0059
+edu,creator,22,microsoft powerpoint,903,0.0056
+edu,creator,23,elsevier,815,0.0051
+edu,creator,24,pdftk - www.pdftk.com,774,0.0048
+edu,creator,25,microsoft word for office,747,0.0046
+edu,creator,26,arbortext advanced print publisher /w unicode,736,0.0046
+edu,creator,27,tex output,678,0.0042
+edu,creator,28,acrobat pdfmaker for powerpoint,660,0.0041
+edu,creator,29,acrobat pdfmaker for excel,612,0.0038
+edu,creator,30,microsoft publisher,602,0.0037
+edu,creator,31,wkhtmltopdf,490,0.0030
+edu,creator,32,adobe acrobat pro dc,476,0.0030
+edu,creator,33,adobe indesign cs4,461,0.0029
+edu,creator,34,quarkxpress,454,0.0028
+edu,creator,35,adobe indesign cs3,448,0.0028
+edu,creator,36,xpp,437,0.0027
+edu,creator,37,adobe indesign cs5.,434,0.0027
+edu,creator,38,powerpoint,418,0.0026
+edu,creator,39,pdfcompressor,407,0.0025
+edu,creator,40,canva,405,0.0025
+edu,producer,1,prince,25582,0.1589
+edu,producer,2,adobe pdf library,20672,0.1284
+edu,producer,3,prince rev,15591,0.0968
+edu,producer,4,acrobat distiller,13106,0.0814
+edu,producer,5,microsoft word,11009,0.0684
+edu,producer,6,(empty),6788,0.0422
+edu,producer,7,mac os x quartz pdfcontext,5319,0.0330
+edu,producer,8,pdftex,4229,0.0263
+edu,producer,9,macos version quartz pdfcontext,3049,0.0189
+edu,producer,10,omnipage,2731,0.0170
+edu,producer,11,itext by 1t3xt,2494,0.0155
+edu,producer,12,microsoft excel,2343,0.0146
+edu,producer,13,acrobat distiller for windows,2003,0.0124
+edu,producer,14,microsoft word for microsoft,1974,0.0123
+edu,producer,15,adobe acrobat paper capture plug-in,1925,0.0120
+edu,producer,16,gpl ghostscript,1729,0.0107
+edu,producer,17,microsoft office word,1649,0.0102
+edu,producer,18,esp ghostscript,1626,0.0101
+edu,producer,19,tcpdf,1418,0.0088
+edu,producer,20,spdf,1216,0.0076
+edu,producer,21,gnu ghostscript,1201,0.0075
+edu,producer,22,afpl ghostscript,899,0.0056
+edu,producer,23,microsoft powerpoint,857,0.0053
+edu,producer,24,acrobat distiller for macintosh,843,0.0052
+edu,producer,25,recoded by luradocument pdf,805,0.0050
+edu,producer,26,microsoft word for office,744,0.0046
+edu,producer,27,microsoft: print to pdf,679,0.0042
+edu,producer,28,itext-paulo,669,0.0042
+edu,producer,29,miktex pdftex,611,0.0038
+edu,producer,30,microsoft publisher,598,0.0037
+edu,producer,31,abbyy recognition server,562,0.0035
+edu,producer,32,acrobat pdfwriter for windows nt,531,0.0033
+edu,producer,33,qt,525,0.0033
+edu,producer,34,acrobat distiller command for solaris and later,506,0.0031
+edu,producer,35,apache fop version,486,0.0030
+edu,producer,36,adobe acrobat pro dc paper capture plug-in,483,0.0030
+edu,producer,37,"dvipdfm .2c, copyright , by mark a. wicks",474,0.0029
+edu,producer,38,adobe acrobat pro dc,468,0.0029
+edu,producer,39,pdfium,462,0.0029
+edu,producer,40,adobe acrobat pro,441,0.0027
