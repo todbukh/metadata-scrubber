@@ -1,0 +1,93 @@
+# Seed pages for scanner/office_discover.py: public .gov / .edu pages that link to
+# Office documents (forms, templates, data tables, meeting slides). Found with web
+# searches such as `site:.gov filetype:docx` and `site:.edu xlsx fact book`.
+# One URL per line; blank lines and # comments are ignored.
+
+# --- .gov: forms and templates
+https://www.hhs.gov/forms/public-use-by-title/index.html
+https://des.wa.gov/about/forms
+https://des.wa.gov/node/2995
+https://www.stlouis-mo.gov/government/departments/human-services/youth-family/forms111.cfm
+https://www.cacd.uscourts.gov/e-filing/microsoft-word-documents
+https://www.dhs.wisconsin.gov/forms/index.htm
+https://www.commerce.gov/node/4754
+https://arts.gov/grants/project-budget-templates
+https://netl.doe.gov/iijahub/grid-resilience/formula-grants/forms-templates
+https://www.grants.gov/forms/forms-repository
+https://www.oge.gov/web/oge.nsf/Resources
+
+# --- .gov: data tables
+https://www.ers.usda.gov/data-products/county-level-data-sets/county-level-data-sets-download-data
+https://www.ers.usda.gov/data-products/food-environment-atlas/data-access-and-documentation-downloads
+https://www.ncdhhs.gov/usage-county-program-1
+https://www.whitehouse.gov/omb/information-resources/budget/supplemental-materials
+https://www.eia.gov/electricity/data/state/
+https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html
+https://www.fhwa.dot.gov/policyinformation/statistics.cfm
+
+# --- .gov: meetings and presentations
+https://www.nrc.gov/reading-rm/doc-collections/commission/tr/2025/index
+https://abilityone.gov/Commission/meetings.html
+
+# --- .edu: templates
+https://www.fau.edu/education/aboutcoe/communications/downloads/
+https://www.wesleyan.edu/communications/styleguide/templates-files.html
+https://ed.buffalo.edu/faculty-staff/tools/templates.html
+https://www.missouristate.edu/Provost/FacultyAffairs/FacultyResources/presentationtemplates.htm
+https://www.washington.edu/brand/templates/powerpoint-templates/
+https://belmont.edu/umac/brand/resources/powerpoint.html
+https://www.uvu.edu/marketing/templates/presentations.html
+https://scu.edu/umc/visual-identity-elements/layouts--templates
+https://www.stedwards.edu/node/24304
+https://www.cpp.edu/research/sponsored-program/nsf-templates/index.shtml
+
+# --- .edu: institutional research / data
+https://fitchburgstate.edu/about/institutional-research-and-planning/institutional-data
+https://www.champlain.edu/office/institutional-research-assessment/data-analytics/
+https://www.jmu.edu/instresrch/cds.shtml
+https://www.wm.edu/offices/ir/university_data/index.php
+https://www.washcoll.edu/people_departments/offices/institutional-research/institutional-data.php
+https://www.ir.pitt.edu/fact-book-grid
+https://oira.unc.edu/reports/reports-archives
+https://www.neiu.edu/about/institutional-research-and-assessment/data-digest/enrollment
+
+# --- .edu: teaching materials
+https://serc.carleton.edu/teachearth/activities.html
+
+# --- added after the first crawl, to balance formats (more DOCX / PPTX) and hosts
+# .gov: slides and webinars
+https://www.oge.gov/web/oge.nsf/Resources/Training+Slide+Decks+
+https://www.ams.usda.gov/presentations
+https://gfmts.training.ojp.gov/agenda.html
+https://mn.gov/admin/data-practices/news/trainings/webinars/index.jsp
+# .gov: templates and grant documents
+https://mn.gov/grants/
+https://grants.nih.gov/grants-process/write-application
+# .edu: branded PowerPoint templates
+https://www.uwb.edu/marketing-communications/brand/templates/powerpoint
+https://brand.uiowa.edu/powerpoint-templates
+https://www.wssu.edu/about/chancellors-office/division-of-strategic-communications/oimc/university-branding/branded-powerpoint-templates.html
+https://www.usu.edu/brand/toolkit/templates/powerpoints
+https://brand.psu.edu/design-toolkit/templates
+https://brand.missouri.edu/apply-the-brand/web-digital/powerpoint-presentation-templates
+https://agsci.psu.edu/it/how-to/agsci-powerpoint-templates
+# .edu: graduate school / registrar forms
+https://frostburg.edu/academics/graduate-programs/forms-center.php
+https://grad.ncsu.edu/faculty-and-staff/forms/graduate-school-forms
+https://www.jmu.edu/grad/faculty/forms.shtml
+https://wiu.edu/registrar/forms
+https://twu.edu/gradschool/forms
+https://gradschool.wsu.edu/Forms/
+https://www.montana.edu/gradschool/forms.html
+https://grad.uconn.edu/forms
+https://louisiana.edu/tools-success/graduate-school-forms
+https://uncw.edu/myUNCW/academics/graduate-school/forms.html
+# .edu: sponsored-research proposal templates
+https://www.usf.edu/arts-sciences/research-scholarship/grants-toolbox/templates.aspx
+https://www.iit.edu/osrp/proposal-preparation/national-institutes-health-nih-templates
+https://proposaldev.ucdavis.edu/proposal-development-tools/proposal-templates/national-institutes-health-nih-templates
+https://www.osp.utah.edu/grants-toolbox/templates-tools.php
+https://sjsu.edu/research/research-development/rd-resources/proposal-toolkits-and-document-templates/nih.php
+https://www.kent.edu/research/sponsored-programs/nih-resources-templates
+https://siue.edu/funding/pre-award/templates.shtml
+https://bowiestate.edu/about/administration-and-governance/division-of-research-and-innovation/office-of-research-and-sponsored-programs/pre-award/additional-information/agency-documents/nih-documents.php
