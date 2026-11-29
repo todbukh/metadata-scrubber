@@ -82,3 +82,13 @@ The output holds raw personal values, so it belongs in `results/raw/` (gitignore
 | PowerPoint | `pptx_slides_with_notes`, `pptx_hidden_slides` |
 
 The matching values go in `metadata`: deleted text, change and comment authors, comment text, `people.xml` accounts, rsids, the attached template, hidden sheet names, defined names, printer names, speaker notes, and every `.rels` target.
+
+### PDF leak counts
+
+| `leaks` key | Value |
+|-------------|-------|
+| `pdf_revisions` | Number of saves: `%%EOF` markers in the raw bytes (minus one for linearized files). More than 1 means earlier versions are still inside the file |
+| `pdf_annotations`, `pdf_form_fields`, `pdf_attachments`, `pdf_optional_content`, `pdf_javascript`, `pdf_signatures` | `true` / `false` |
+| `pdf_images_with_metadata` | Number of embedded images with their own XMP or EXIF |
+
+The matching values go in `metadata`: the Info dictionary (`info:Author`, ...), every XMP value including the `xmpMM:History` entries and document IDs (`xmp:xmpMM:DocumentID`, ...), the trailer `/ID`, annotation authors and text, attachment file names, and image EXIF/GPS (`image#0:exif:Model`, ...).
