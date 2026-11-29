@@ -99,6 +99,15 @@ def test_linearized_file_is_one_revision(tmp_path):
     assert scan(tmp_path / "a.pdf")["leaks"]["pdf_revisions"] == 1
 
 
+def test_word_hybrid_file_is_one_revision(tmp_path):
+    # Word writes two %%EOF in one save; the second trailer has /XRefStm.
+    path = tmp_path / "a.pdf"
+    new_pdf().save(path)
+    with open(path, "ab") as f:
+        f.write(b"trailer\n<< /Size 1 /Prev 0 /XRefStm 0 >>\nstartxref\n0\n%%EOF\n")
+    assert scan(path)["leaks"]["pdf_revisions"] == 1
+
+
 def test_incremental_update_is_detected(tmp_path):
     path = tmp_path / "a.pdf"
     doc = new_pdf()

@@ -69,9 +69,14 @@ def scan(path):
 def count_revisions(path, doc):
     """Each save adds an "%%EOF" marker at the end of the file, and an
     incremental save keeps the old version in front of it. A linearized
-    ("fast web view") file has one extra marker without being edited."""
+    ("fast web view") file has one extra marker without being edited.
+
+    Word's "Save as PDF" writes a "hybrid" file: a normal section, then a small
+    second section whose trailer has /XRefStm. Both are written in the same save,
+    so each /XRefStm takes one marker off the count."""
     with open(path, "rb") as f:
-        revisions = f.read().count(b"%%EOF")
+        data = f.read()
+    revisions = data.count(b"%%EOF") - data.count(b"/XRefStm")
     if doc.is_linearized:
         revisions -= 1
     return max(revisions, 1)

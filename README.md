@@ -87,7 +87,7 @@ The matching values go in `metadata`: deleted text, change and comment authors, 
 
 | `leaks` key | Value |
 |-------------|-------|
-| `pdf_revisions` | Number of saves: `%%EOF` markers in the raw bytes (minus one for linearized files). More than 1 means earlier versions are still inside the file |
+| `pdf_revisions` | Number of saves: `%%EOF` markers in the raw bytes, minus one for linearized files and one per `/XRefStm` (Word's "hybrid" PDFs write two markers in a single save). More than 1 means earlier versions are still inside the file |
 | `pdf_annotations`, `pdf_form_fields`, `pdf_attachments`, `pdf_optional_content`, `pdf_javascript`, `pdf_signatures` | `true` / `false` |
 | `pdf_images_with_metadata` | Number of embedded images with their own XMP or EXIF |
 
@@ -108,10 +108,31 @@ There is one row per group (`format` = `pdf`, `docx`, `xlsx`, `pptx`, or `office
 
 | Column    | Contents |
 |-----------|----------|
-| `measure` | `files`, `scan_error`, `leak:<key>`, `pattern:<category>`, `field:author` / `field:last_modified_by` / `field:company`, `any_leak`, `any_pattern`, `creator_tool:<name>`, `producer:<name>` (top 15 tools per group) |
+| `measure` | `files`, `scan_error`, `leak:<key>`, `pattern:<category>`, `field:author` / `field:last_modified_by` / `field:company`, `any_leak`, `any_pattern` |
 | `files`   | Files in the group that have the measure (`leak:pdf_revisions` counts files with more than one save) |
 | `total`   | Files it is out of: scanned files, or all files for `files` and `scan_error` |
 | `share`   | `files / total` |
 | `hosts`   | Number of different websites those files came from |
 
-Latest run (2026-11-28): 2,375 files (2,000 PDF, 375 Office), 0 scan errors (error rate 0%).
+It also writes `results/tool_leaks.csv`: for each Creator tool (PDF) or application (Office) with at least 20 files, the share of its files with each measure (columns `source`, `tool`, `measure`, `files`, `total`, `share`).
+
+Latest run (2026-11-29): 2,375 files (2,000 PDF, 375 Office), 0 scan errors (error rate 0%).
+
+## Charts and examples
+
+```bash
+python analysis/charts.py              # redraws every chart from results/survey_aggregate.csv
+python analysis/show_leaks.py <file>   # what one file leaks, in plain text
+```
+
+`charts.py` reads only the aggregate CSVs, so it runs without the corpus. It writes these charts to `results/figures/`:
+
+| File | Shows |
+|------|-------|
+| `leak_types.png` | % of files with each leak type, PDF and Office side by side |
+| `leak_rate_by_format.png` | % of files with at least one leak, for PDF / DOCX / XLSX / PPTX |
+| `tool_leaks.png` | For the 10 most common PDF Creator tools: % with an author name, company, image metadata, earlier versions (from `tool_leaks.csv`) |
+
+`show_leaks.py` prints the file's non-zero leak counts, the sensitive strings it contains, and the leaked values (names, deleted text, comments, accounts, hidden sheet names, printer names, speaker notes, GPS, ...).
+
+`results/leak_examples.md` describes five real leaks found in the corpus.

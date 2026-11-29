@@ -24,8 +24,9 @@ Measures:
   field:<name>        a non-empty author / last_modified_by / company field
   any_leak            at least one leak:* measure
   any_pattern         at least one pattern:* measure
-  creator_tool:<name> program that made the file (PDF Creator, Office Application)
-  producer:<name>     program that wrote the PDF (PDF Producer); top 15 per group
+
+Also writes results/tool_leaks.csv: the same measures for the files made by each
+creator tool (PDF Creator / Office Application) with at least MIN_TOOL_FILES files.
 
 Usage:
     python analysis/survey.py
@@ -45,7 +46,8 @@ from scanner.core import scan_all  # noqa: E402
 
 RAW = ROOT / "results" / "raw"
 OUT = ROOT / "results" / "survey_aggregate.csv"
-TOP_TOOLS = 15
+TOOL_OUT = ROOT / "results" / "tool_leaks.csv"
+MIN_TOOL_FILES = 20  # tool_leaks.csv only lists tools that made at least this many files
 
 # source name -> (folder to scan, manifest, manifest column that matches the file name)
 SOURCES = {
@@ -93,13 +95,15 @@ def measures(row):
         found.add("any_leak")
     if any(m.startswith("pattern:") for m in found):
         found.add("any_pattern")
-
-    if row["type"] == "pdf":
-        found.add("creator_tool:" + family(metadata.get("info:Creator", "")))
-        found.add("producer:" + family(metadata.get("info:Producer", "")))
-    else:
-        found.add("creator_tool:" + (metadata.get("app.xml:Application", "").strip() or "(empty)"))
     return found
+
+
+def creator_tool(row):
+    """Program that made the file: PDF Creator (version numbers removed) or Office Application."""
+    metadata = row["metadata"]
+    if row["type"] == "pdf":
+        return family(metadata.get("info:Creator", ""))
+    return metadata.get("app.xml:Application", "").strip() or "(empty)"
 
 
 def groups(file_format, tld):
@@ -114,6 +118,8 @@ def main():
     # files[group][measure] = set of file names; hosts[group][measure] = set of hosts
     files = defaultdict(lambda: defaultdict(set))
     hosts = defaultdict(lambda: defaultdict(set))
+    # by_tool[(source, tool)] = list of measure sets, one per file made by that tool
+    by_tool = defaultdict(list)
     errors_total = 0
     files_total = 0
 
@@ -125,10 +131,13 @@ def main():
 
         manifest = read_manifest(manifest_path, key)
         results = {}
+        tool_of = {}  # file name -> creator tool (scanned files only)
         with open(output, encoding="utf-8") as f:
             for line in f:
                 row = json.loads(line)
-                results[Path(row["file"]).stem] = measures(row)
+                name = Path(row["file"]).stem
+                results[name] = measures(row)
+                tool_of[name] = creator_tool(row)
         for path in read_errors(error_log):
             results[Path(path).stem] = {"scan_error"}
 
@@ -146,6 +155,8 @@ def main():
                 for measure in found | {"files"}:
                     files[group][measure].add(name)
                     hosts[group][measure].add(info["host"])
+            if name in tool_of:
+                by_tool[(source, tool_of[name])].append(found)
         files_total += len(manifest)
         errors_total += errors
 
@@ -154,30 +165,50 @@ def main():
         counts = files[group]
         everything = len(counts["files"])
         scanned = everything - len(counts["scan_error"])
-        tools = {}
         for measure in sorted(counts):
-            n = len(counts[measure])
-            if measure.startswith(("creator_tool:", "producer:")):
-                tools[measure] = n
-                continue
             total = everything if measure in ("files", "scan_error") else scanned
-            rows.append(make_row(group, measure, n, total, len(hosts[group][measure])))
+            rows.append(make_row(group, measure, len(counts[measure]), total, len(hosts[group][measure])))
         if "scan_error" not in counts:  # always report the error rate, even when it is 0
             rows.append(make_row(group, "scan_error", 0, everything, 0))
-        # Only the most common tools, so the table stays short.
-        for prefix in ("creator_tool:", "producer:"):
-            ranked = sorted((m for m in tools if m.startswith(prefix)), key=lambda m: -tools[m])
-            for measure in ranked[:TOP_TOOLS]:
-                rows.append(make_row(group, measure, tools[measure], scanned, len(hosts[group][measure])))
 
     with open(OUT, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["format", "tld", "measure", "files", "total", "share", "hosts"])
         writer.writeheader()
         writer.writerows(rows)
 
+    write_tool_leaks(by_tool)
+
     print(f"Total: {files_total} files, {errors_total} errors "
           f"(error rate {errors_total / files_total:.2%})")
     print(f"Wrote {OUT}")
+
+
+def write_tool_leaks(by_tool):
+    """Leak rates for each creator tool with at least MIN_TOOL_FILES files.
+    Answers questions like "do PDFs made by PDFMaker leak the author more often?"."""
+    rows = []
+    for (source, tool), found_sets in sorted(by_tool.items()):
+        total = len(found_sets)
+        if total < MIN_TOOL_FILES:
+            continue  # too few files for a meaningful percentage
+        counts = defaultdict(int)
+        for found in found_sets:
+            for measure in found:
+                counts[measure] += 1
+        for measure in sorted(counts):
+            rows.append({
+                "source": source,
+                "tool": tool,
+                "measure": measure,
+                "files": counts[measure],
+                "total": total,
+                "share": round(counts[measure] / total, 4),
+            })
+    with open(TOOL_OUT, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["source", "tool", "measure", "files", "total", "share"])
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"Wrote {TOOL_OUT}")
 
 
 def make_row(group, measure, n, total, host_count):

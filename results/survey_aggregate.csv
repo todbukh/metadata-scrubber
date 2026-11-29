@@ -13,8 +13,6 @@ docx,all,leak:word_rsids,166,166,1.0,25
 docx,all,pattern:email,23,166,0.1386,12
 docx,all,pattern:windows_user_path,2,166,0.012,1
 docx,all,scan_error,0,166,0.0,0
-docx,all,creator_tool:Microsoft Office Word,160,166,0.9639,25
-docx,all,creator_tool:Microsoft Macintosh Word,6,166,0.0361,1
 docx,edu,any_leak,117,117,1.0,20
 docx,edu,any_pattern,15,117,0.1282,10
 docx,edu,field:author,107,117,0.9145,20
@@ -29,8 +27,6 @@ docx,edu,leak:word_rsids,117,117,1.0,20
 docx,edu,pattern:email,13,117,0.1111,10
 docx,edu,pattern:windows_user_path,2,117,0.0171,1
 docx,edu,scan_error,0,117,0.0,0
-docx,edu,creator_tool:Microsoft Office Word,111,117,0.9487,20
-docx,edu,creator_tool:Microsoft Macintosh Word,6,117,0.0513,1
 docx,gov,any_leak,49,49,1.0,5
 docx,gov,any_pattern,10,49,0.2041,2
 docx,gov,field:author,48,49,0.9796,4
@@ -41,7 +37,6 @@ docx,gov,leak:external_relationships,20,49,0.4082,5
 docx,gov,leak:word_rsids,49,49,1.0,5
 docx,gov,pattern:email,10,49,0.2041,2
 docx,gov,scan_error,0,49,0.0,0
-docx,gov,creator_tool:Microsoft Office Word,49,49,1.0,5
 office,all,any_leak,320,375,0.8533,32
 office,all,any_pattern,98,375,0.2613,18
 office,all,field:author,307,375,0.8187,31
@@ -70,15 +65,6 @@ office,all,pattern:private_ip,1,375,0.0027,1
 office,all,pattern:unc_path,49,375,0.1307,6
 office,all,pattern:windows_user_path,3,375,0.008,2
 office,all,scan_error,0,375,0.0,0
-office,all,creator_tool:Microsoft Office Word,160,375,0.4267,25
-office,all,creator_tool:Microsoft Excel,130,375,0.3467,14
-office,all,creator_tool:Microsoft Office PowerPoint,41,375,0.1093,6
-office,all,creator_tool:Microsoft Macintosh PowerPoint,22,375,0.0587,4
-office,all,creator_tool:Apache POI,11,375,0.0293,1
-office,all,creator_tool:Microsoft Macintosh Word,6,375,0.016,1
-office,all,creator_tool:Excel Android,2,375,0.0053,1
-office,all,creator_tool:Microsoft Macintosh Excel,2,375,0.0053,2
-office,all,creator_tool:Microsoft Excel Online,1,375,0.0027,1
 office,edu,any_leak,153,188,0.8138,22
 office,edu,any_pattern,25,188,0.133,11
 office,edu,field:author,154,188,0.8191,23
@@ -99,13 +85,6 @@ office,edu,leak:word_rsids,117,188,0.6223,20
 office,edu,pattern:email,23,188,0.1223,11
 office,edu,pattern:windows_user_path,2,188,0.0106,1
 office,edu,scan_error,0,188,0.0,0
-office,edu,creator_tool:Microsoft Office Word,111,188,0.5904,20
-office,edu,creator_tool:Microsoft Excel,32,188,0.1702,6
-office,edu,creator_tool:Microsoft Macintosh PowerPoint,22,188,0.117,4
-office,edu,creator_tool:Microsoft Office PowerPoint,13,188,0.0691,3
-office,edu,creator_tool:Microsoft Macintosh Word,6,188,0.0319,1
-office,edu,creator_tool:Excel Android,2,188,0.0106,1
-office,edu,creator_tool:Microsoft Macintosh Excel,2,188,0.0106,2
 office,gov,any_leak,167,187,0.893,10
 office,gov,any_pattern,73,187,0.3904,7
 office,gov,field:author,153,187,0.8182,8
@@ -132,12 +111,7 @@ office,gov,pattern:private_ip,1,187,0.0053,1
 office,gov,pattern:unc_path,49,187,0.262,6
 office,gov,pattern:windows_user_path,1,187,0.0053,1
 office,gov,scan_error,0,187,0.0,0
-office,gov,creator_tool:Microsoft Excel,98,187,0.5241,8
-office,gov,creator_tool:Microsoft Office Word,49,187,0.262,5
-office,gov,creator_tool:Microsoft Office PowerPoint,28,187,0.1497,3
-office,gov,creator_tool:Apache POI,11,187,0.0588,1
-office,gov,creator_tool:Microsoft Excel Online,1,187,0.0053,1
-pdf,all,any_leak,788,2000,0.394,471
+pdf,all,any_leak,592,2000,0.296,346
 pdf,all,any_pattern,22,2000,0.011,19
 pdf,all,field:author,1129,2000,0.5645,641
 pdf,all,field:company,145,2000,0.0725,105
@@ -148,44 +122,14 @@ pdf,all,leak:pdf_form_fields,122,2000,0.061,46
 pdf,all,leak:pdf_images_with_metadata,235,2000,0.1175,192
 pdf,all,leak:pdf_javascript,18,2000,0.009,13
 pdf,all,leak:pdf_optional_content,103,2000,0.0515,78
-pdf,all,leak:pdf_revisions,473,2000,0.2365,295
+pdf,all,leak:pdf_revisions,232,2000,0.116,126
 pdf,all,leak:pdf_signatures,77,2000,0.0385,21
 pdf,all,pattern:email,19,2000,0.0095,16
 pdf,all,pattern:internal_hostname,2,2000,0.001,2
 pdf,all,pattern:unc_path,2,2000,0.001,2
 pdf,all,pattern:windows_user_path,1,2000,0.0005,1
 pdf,all,scan_error,0,2000,0.0,0
-pdf,all,creator_tool:(empty),256,2000,0.128,140
-pdf,all,creator_tool:acrobat pdfmaker for word,220,2000,0.11,152
-pdf,all,creator_tool:microsoft word,186,2000,0.093,147
-pdf,all,creator_tool:appligent pdfharmony,151,2000,0.0755,77
-pdf,all,creator_tool:pscript5.dll version,114,2000,0.057,85
-pdf,all,creator_tool:appligent appendpdf pro,111,2000,0.0555,66
-pdf,all,creator_tool:adobe indesign,50,2000,0.025,47
-pdf,all,creator_tool:microsoft word for microsoft,42,2000,0.021,41
-pdf,all,creator_tool:microsoft word for office,33,2000,0.0165,26
-pdf,all,creator_tool:adobe indesign cc,31,2000,0.0155,29
-pdf,all,creator_tool:omnipage csdk,28,2000,0.014,4
-pdf,all,creator_tool:microsoft office word,24,2000,0.012,20
-pdf,all,"creator_tool:federal digital system, u. s. government publishing office",23,2000,0.0115,3
-pdf,all,creator_tool:word,23,2000,0.0115,23
-pdf,all,creator_tool:printserver170,21,2000,0.0105,3
-pdf,all,producer:adobe pdf library,342,2000,0.171,254
-pdf,all,producer:acrobat distiller,176,2000,0.088,120
-pdf,all,producer:microsoft word,161,2000,0.0805,128
-pdf,all,producer:prince,158,2000,0.079,90
-pdf,all,producer:(empty),116,2000,0.058,82
-pdf,all,producer:prince rev,86,2000,0.043,47
-pdf,all,producer:microsoft word for microsoft,40,2000,0.02,39
-pdf,all,producer:mac os x quartz pdfcontext,32,2000,0.016,30
-pdf,all,producer:gpl ghostscript,31,2000,0.0155,22
-pdf,all,producer:microsoft word for office,31,2000,0.0155,26
-pdf,all,producer:corel pdf engine version,30,2000,0.015,8
-pdf,all,producer:adobe acrobat paper capture plug-in,26,2000,0.013,14
-pdf,all,producer:itext - itext group nv,26,2000,0.013,5
-pdf,all,producer:omnipage,25,2000,0.0125,2
-pdf,all,producer:itext by 1t3xt,24,2000,0.012,5
-pdf,edu,any_leak,262,880,0.2977,193
+pdf,edu,any_leak,188,880,0.2136,142
 pdf,edu,any_pattern,7,880,0.008,7
 pdf,edu,field:author,519,880,0.5898,308
 pdf,edu,field:company,23,880,0.0261,20
@@ -196,44 +140,14 @@ pdf,edu,leak:pdf_form_fields,19,880,0.0216,14
 pdf,edu,leak:pdf_images_with_metadata,101,880,0.1148,91
 pdf,edu,leak:pdf_javascript,4,880,0.0045,4
 pdf,edu,leak:pdf_optional_content,28,880,0.0318,21
-pdf,edu,leak:pdf_revisions,143,880,0.1625,101
+pdf,edu,leak:pdf_revisions,59,880,0.067,38
 pdf,edu,leak:pdf_signatures,3,880,0.0034,3
 pdf,edu,pattern:email,5,880,0.0057,5
 pdf,edu,pattern:internal_hostname,1,880,0.0011,1
 pdf,edu,pattern:unc_path,1,880,0.0011,1
 pdf,edu,pattern:windows_user_path,1,880,0.0011,1
 pdf,edu,scan_error,0,880,0.0,0
-pdf,edu,creator_tool:appligent pdfharmony,150,880,0.1705,76
-pdf,edu,creator_tool:appligent appendpdf pro,111,880,0.1261,66
-pdf,edu,creator_tool:(empty),97,880,0.1102,54
-pdf,edu,creator_tool:microsoft word,77,880,0.0875,61
-pdf,edu,creator_tool:acrobat pdfmaker for word,40,880,0.0455,33
-pdf,edu,creator_tool:pscript5.dll version,36,880,0.0409,32
-pdf,edu,creator_tool:adobe indesign,23,880,0.0261,22
-pdf,edu,creator_tool:omnipage csdk,20,880,0.0227,2
-pdf,edu,creator_tool:word,16,880,0.0182,16
-pdf,edu,creator_tool:adobe acrobat,15,880,0.017,9
-pdf,edu,creator_tool:appligent apsetdocinfo,14,880,0.0159,11
-pdf,edu,creator_tool:adobe indesign cc,12,880,0.0136,11
-pdf,edu,creator_tool:latex with hyperref package,12,880,0.0136,10
-pdf,edu,creator_tool:tex,12,880,0.0136,12
-pdf,edu,creator_tool:microsoft office word,11,880,0.0125,10
-pdf,edu,producer:prince,157,880,0.1784,89
-pdf,edu,producer:adobe pdf library,108,880,0.1227,87
-pdf,edu,producer:prince rev,86,880,0.0977,47
-pdf,edu,producer:acrobat distiller,70,880,0.0795,53
-pdf,edu,producer:microsoft word,61,880,0.0693,51
-pdf,edu,producer:(empty),32,880,0.0364,24
-pdf,edu,producer:mac os x quartz pdfcontext,26,880,0.0295,24
-pdf,edu,producer:pdftex,23,880,0.0261,19
-pdf,edu,producer:omnipage,19,880,0.0216,1
-pdf,edu,producer:itext by 1t3xt,16,880,0.0182,4
-pdf,edu,producer:gpl ghostscript,13,880,0.0148,11
-pdf,edu,producer:macos version quartz pdfcontext,13,880,0.0148,13
-pdf,edu,producer:acrobat distiller for windows,12,880,0.0136,8
-pdf,edu,producer:esp ghostscript,12,880,0.0136,3
-pdf,edu,producer:microsoft office word,12,880,0.0136,11
-pdf,gov,any_leak,526,1120,0.4696,278
+pdf,gov,any_leak,404,1120,0.3607,204
 pdf,gov,any_pattern,15,1120,0.0134,12
 pdf,gov,field:author,610,1120,0.5446,333
 pdf,gov,field:company,122,1120,0.1089,85
@@ -244,42 +158,12 @@ pdf,gov,leak:pdf_form_fields,103,1120,0.092,32
 pdf,gov,leak:pdf_images_with_metadata,134,1120,0.1196,101
 pdf,gov,leak:pdf_javascript,14,1120,0.0125,9
 pdf,gov,leak:pdf_optional_content,75,1120,0.067,57
-pdf,gov,leak:pdf_revisions,330,1120,0.2946,194
+pdf,gov,leak:pdf_revisions,173,1120,0.1545,88
 pdf,gov,leak:pdf_signatures,74,1120,0.0661,18
 pdf,gov,pattern:email,14,1120,0.0125,11
 pdf,gov,pattern:internal_hostname,1,1120,0.0009,1
 pdf,gov,pattern:unc_path,1,1120,0.0009,1
 pdf,gov,scan_error,0,1120,0.0,0
-pdf,gov,creator_tool:acrobat pdfmaker for word,180,1120,0.1607,119
-pdf,gov,creator_tool:(empty),159,1120,0.142,86
-pdf,gov,creator_tool:microsoft word,109,1120,0.0973,86
-pdf,gov,creator_tool:pscript5.dll version,78,1120,0.0696,53
-pdf,gov,creator_tool:microsoft word for microsoft,33,1120,0.0295,32
-pdf,gov,creator_tool:microsoft word for office,31,1120,0.0277,24
-pdf,gov,creator_tool:adobe indesign,27,1120,0.0241,25
-pdf,gov,"creator_tool:federal digital system, u. s. government publishing office",23,1120,0.0205,3
-pdf,gov,creator_tool:printserver170,21,1120,0.0187,3
-pdf,gov,creator_tool:adobe indesign cc,19,1120,0.017,18
-pdf,gov,creator_tool:ah xsl formatter mr6 for windows,19,1120,0.017,2
-pdf,gov,creator_tool:microsoft reporting services,19,1120,0.017,6
-pdf,gov,creator_tool:adobe acrobat pro dc,14,1120,0.0125,11
-pdf,gov,creator_tool:microsoft office word,13,1120,0.0116,10
-pdf,gov,creator_tool:pdfcreator version,11,1120,0.0098,3
-pdf,gov,producer:adobe pdf library,234,1120,0.2089,167
-pdf,gov,producer:acrobat distiller,106,1120,0.0946,67
-pdf,gov,producer:microsoft word,100,1120,0.0893,77
-pdf,gov,producer:(empty),84,1120,0.075,58
-pdf,gov,producer:microsoft word for microsoft,31,1120,0.0277,30
-pdf,gov,producer:corel pdf engine version,30,1120,0.0268,8
-pdf,gov,producer:microsoft word for office,29,1120,0.0259,24
-pdf,gov,producer:itext - itext group nv,26,1120,0.0232,5
-pdf,gov,producer:antenna house pdf output library ); modified using itextsharp - itext group nv,19,1120,0.017,2
-pdf,gov,producer:itext,19,1120,0.017,3
-pdf,gov,producer:microsoft reporting services pdf rendering extension,19,1120,0.017,6
-pdf,gov,producer:gpl ghostscript,18,1120,0.0161,11
-pdf,gov,producer:adobe acrobat paper capture plug-in,15,1120,0.0134,8
-pdf,gov,producer:adobe acrobat pro dc,14,1120,0.0125,11
-pdf,gov,producer:adobe acrobat pro dc paper capture plug-in,13,1120,0.0116,9
 pptx,all,any_leak,30,63,0.4762,5
 pptx,all,any_pattern,12,63,0.1905,3
 pptx,all,field:author,58,63,0.9206,9
@@ -293,8 +177,6 @@ pptx,all,leak:pptx_slides_with_notes,26,63,0.4127,4
 pptx,all,pattern:email,12,63,0.1905,3
 pptx,all,pattern:intranet_url,1,63,0.0159,1
 pptx,all,scan_error,0,63,0.0,0
-pptx,all,creator_tool:Microsoft Office PowerPoint,41,63,0.6508,6
-pptx,all,creator_tool:Microsoft Macintosh PowerPoint,22,63,0.3492,4
 pptx,edu,any_leak,2,35,0.0571,2
 pptx,edu,any_pattern,1,35,0.0286,1
 pptx,edu,field:author,31,35,0.8857,6
@@ -305,8 +187,6 @@ pptx,edu,leak:external_relationships,2,35,0.0571,2
 pptx,edu,leak:pptx_slides_with_notes,1,35,0.0286,1
 pptx,edu,pattern:email,1,35,0.0286,1
 pptx,edu,scan_error,0,35,0.0,0
-pptx,edu,creator_tool:Microsoft Macintosh PowerPoint,22,35,0.6286,4
-pptx,edu,creator_tool:Microsoft Office PowerPoint,13,35,0.3714,3
 pptx,gov,any_leak,28,28,1.0,3
 pptx,gov,any_pattern,11,28,0.3929,2
 pptx,gov,field:author,27,28,0.9643,3
@@ -320,7 +200,6 @@ pptx,gov,leak:pptx_slides_with_notes,25,28,0.8929,3
 pptx,gov,pattern:email,11,28,0.3929,2
 pptx,gov,pattern:intranet_url,1,28,0.0357,1
 pptx,gov,scan_error,0,28,0.0,0
-pptx,gov,creator_tool:Microsoft Office PowerPoint,28,28,1.0,3
 xlsx,all,any_leak,124,146,0.8493,16
 xlsx,all,any_pattern,61,146,0.4178,7
 xlsx,all,field:author,94,146,0.6438,12
@@ -344,11 +223,6 @@ xlsx,all,pattern:private_ip,1,146,0.0068,1
 xlsx,all,pattern:unc_path,49,146,0.3356,6
 xlsx,all,pattern:windows_user_path,1,146,0.0068,1
 xlsx,all,scan_error,0,146,0.0,0
-xlsx,all,creator_tool:Microsoft Excel,130,146,0.8904,14
-xlsx,all,creator_tool:Apache POI,11,146,0.0753,1
-xlsx,all,creator_tool:Excel Android,2,146,0.0137,1
-xlsx,all,creator_tool:Microsoft Macintosh Excel,2,146,0.0137,2
-xlsx,all,creator_tool:Microsoft Excel Online,1,146,0.0068,1
 xlsx,edu,any_leak,34,36,0.9444,8
 xlsx,edu,any_pattern,9,36,0.25,1
 xlsx,edu,field:author,16,36,0.4444,6
@@ -363,9 +237,6 @@ xlsx,edu,leak:external_relationships,10,36,0.2778,2
 xlsx,edu,leak:printer_settings,16,36,0.4444,6
 xlsx,edu,pattern:email,9,36,0.25,1
 xlsx,edu,scan_error,0,36,0.0,0
-xlsx,edu,creator_tool:Microsoft Excel,32,36,0.8889,6
-xlsx,edu,creator_tool:Excel Android,2,36,0.0556,1
-xlsx,edu,creator_tool:Microsoft Macintosh Excel,2,36,0.0556,2
 xlsx,gov,any_leak,90,110,0.8182,8
 xlsx,gov,any_pattern,52,110,0.4727,6
 xlsx,gov,field:author,78,110,0.7091,6
@@ -389,6 +260,3 @@ xlsx,gov,pattern:private_ip,1,110,0.0091,1
 xlsx,gov,pattern:unc_path,49,110,0.4455,6
 xlsx,gov,pattern:windows_user_path,1,110,0.0091,1
 xlsx,gov,scan_error,0,110,0.0,0
-xlsx,gov,creator_tool:Microsoft Excel,98,110,0.8909,8
-xlsx,gov,creator_tool:Apache POI,11,110,0.1,1
-xlsx,gov,creator_tool:Microsoft Excel Online,1,110,0.0091,1
