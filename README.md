@@ -92,3 +92,26 @@ The matching values go in `metadata`: deleted text, change and comment authors, 
 | `pdf_images_with_metadata` | Number of embedded images with their own XMP or EXIF |
 
 The matching values go in `metadata`: the Info dictionary (`info:Author`, ...), every XMP value including the `xmpMM:History` entries and document IDs (`xmp:xmpMM:DocumentID`, ...), the trailer `/ID`, annotation authors and text, attachment file names, and image EXIF/GPS (`image#0:exif:Model`, ...).
+
+## Running the survey
+
+```bash
+python analysis/survey.py
+```
+
+This scans `corpus/pdf/` and `corpus/office/files/`, writing the raw output to `results/raw/pdf_scan.jsonl` and `results/raw/office_scan.jsonl` (gitignored).
+It then joins each file with its manifest (`results/pdf_sample_manifest.csv`, `results/office_manifest.csv`) to get the format, TLD and host.
+The run stops if a manifest file has no result and no logged error.
+
+The output is `results/survey_aggregate.csv`, which holds only counts.
+There is one row per group (`format` = `pdf`, `docx`, `xlsx`, `pptx`, or `office`; `tld` = `all`, `gov`, or `edu`) and measure:
+
+| Column    | Contents |
+|-----------|----------|
+| `measure` | `files`, `scan_error`, `leak:<key>`, `pattern:<category>`, `field:author` / `field:last_modified_by` / `field:company`, `any_leak`, `any_pattern`, `creator_tool:<name>`, `producer:<name>` (top 15 tools per group) |
+| `files`   | Files in the group that have the measure (`leak:pdf_revisions` counts files with more than one save) |
+| `total`   | Files it is out of: scanned files, or all files for `files` and `scan_error` |
+| `share`   | `files / total` |
+| `hosts`   | Number of different websites those files came from |
+
+Latest run (2026-11-28): 2,375 files (2,000 PDF, 375 Office), 0 scan errors (error rate 0%).
