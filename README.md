@@ -47,3 +47,27 @@ Recorded on 2026-11-15 (macOS 26, Apple Silicon).
 | mat2           | 0.15.0   |
 | qpdf           | 12.4.2   |
 | LibreOffice    | 26.8.3.1 |
+
+## Running the scanner
+
+```bash
+python -m scanner corpus/ -o results/raw/scan.jsonl   # a file or a folder
+python -m pytest                                      # unit tests
+```
+
+The scanner identifies each file by its first bytes (`PK` means Office/ZIP, `%PDF` means PDF), not by its extension.
+It writes one JSON line per file to the output file.
+Files it can't read (corrupt, encrypted, or an unknown type) go to `scan_errors.log` beside the output, and the run keeps going.
+
+Each line contains:
+
+| Field        | Contents                                                                   |
+|--------------|----------------------------------------------------------------------------|
+| `file`       | Path of the scanned file                                                   |
+| `type`       | `office` or `pdf`                                                          |
+| `size_bytes` | File size                                                                  |
+| `metadata`   | Every metadata string the format scanner extracted (field name → value)    |
+| `leaks`      | Format-specific leak counts (tracked changes, hidden sheets, ...)          |
+| `patterns`   | Sensitive strings found in `metadata`: `windows_user_path` (with username), `unc_path`, `internal_hostname`, `intranet_url`, `private_ip`, `email` |
+
+The output holds raw personal values, so it belongs in `results/raw/` (gitignored).
