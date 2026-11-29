@@ -71,3 +71,14 @@ Each line contains:
 | `patterns`   | Sensitive strings found in `metadata`: `windows_user_path` (with username), `unc_path`, `internal_hostname`, `intranet_url`, `private_ip`, `email` |
 
 The output holds raw personal values, so it belongs in `results/raw/` (gitignored).
+
+### Office leak counts
+
+| Format | `leaks` keys (each one is a count) |
+|--------|-----------------------------------|
+| All    | `external_relationships`, `embedded_objects`, `printer_settings` |
+| Word   | `word_insertions`, `word_deletions`, `word_moves_from`, `word_moves_to`, `word_format_changes`, `word_paragraph_changes`, `word_comments`, `word_resolved_comments`, `word_rsids` |
+| Excel  | `excel_hidden_sheets`, `excel_very_hidden_sheets`, `excel_hidden_rows`, `excel_hidden_columns`, `excel_external_links`, `excel_pivot_caches`, `excel_defined_names` |
+| PowerPoint | `pptx_slides_with_notes`, `pptx_hidden_slides` |
+
+The matching values go in `metadata`: deleted text, change and comment authors, comment text, `people.xml` accounts, rsids, the attached template, hidden sheet names, defined names, printer names, speaker notes, and every `.rels` target.
