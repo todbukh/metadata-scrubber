@@ -136,3 +136,29 @@ python analysis/show_leaks.py <file>   # what one file leaks, in plain text
 `show_leaks.py` prints the file's non-zero leak counts, the sensitive strings it contains, and the leaked values (names, deleted text, comments, accounts, hidden sheet names, printer names, speaker notes, GPS, ...).
 
 `results/leak_examples.md` describes five real leaks found in the corpus.
+
+## Running the scrubber
+
+```bash
+python -m scrubber <input file> <output file>   # .docx / .xlsx / .pptx / .pdf
+```
+
+The scrubber writes a cleaned copy to the output file and leaves the input file unchanged.
+It picks the PDF scrubber for `.pdf` files and the Office scrubber for everything else.
+
+| Format | What gets removed |
+|--------|-------------------|
+| Office | Document properties (`core.xml` and `app.xml` emptied, `custom.xml` deleted), printer settings, ZIP entry dates (all set to 1980-01-01) |
+| Word   | Tracked changes (all accepted, like "Accept All Changes"), comments and their anchors, `people.xml`, rsids, the attached template |
+| PowerPoint | Speaker notes |
+| PDF    | The Info dictionary, XMP metadata, annotations (links and form fields are kept), attached files, JavaScript and automatic actions (`/OpenAction`, `/AA`) |
+
+Office files are edited as ZIP parts directly; when a part is removed, its relationships and its `[Content_Types].xml` entry are removed too, so Office doesn't ask to repair the file.
+PDFs are saved in full with pikepdf, which leaves out earlier versions (incremental updates) and any objects nothing points to anymore.
+The trailer `/ID` is replaced by one computed from the cleaned content, so it shares nothing with the original.
+
+The scrubber does not yet remove EXIF/XMP inside embedded images, Excel hidden sheets, form fields, signatures, or PDF layers.
+Running the scanner on a cleaned file shows what is left.
+
+On all 2,000 corpus PDFs (2026-11-29), every file was scrubbed without errors and rescanned with one revision, no annotations, attachments or JavaScript, and no metadata except the new `/ID`.
+Page counts and first pages render the same, except on 12 files whose first page had visible annotations (mostly FreeText boxes and stamps) that the scrubber removed.
