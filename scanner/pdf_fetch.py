@@ -35,7 +35,6 @@ OUT_DIR = ROOT / "corpus" / "pdf"
 BASE = "https://downloads.digitalcorpora.org/corpora/files/CC-MAIN-2021-31-PDF-UNTRUNCATED/zipfiles"
 ID_RE = re.compile(r"^\d{7}$")
 ZIP_RE = re.compile(r"^\d{4}\.zip$")
-BLOCK = 128 * 1024
 
 
 def zip_url(zip_name: str) -> str:
@@ -44,11 +43,15 @@ def zip_url(zip_name: str) -> str:
 
 
 class RangeFile(io.RawIOBase):
-    """Read-only seekable file backed by HTTP Range requests (what zipfile needs)."""
+    """Read-only seekable file backed by HTTP Range requests (what zipfile needs).
+
+    zipfile only reads the end of the zip (the central directory, a list of every
+    member and its offset) and then the members we ask for. Each read() is one
+    Range request for exactly those bytes, so only a few KB of each zip plus the
+    wanted PDFs are downloaded."""
 
     def __init__(self, url: str):
         self.url, self.pos = url, 0
-        self._block_start, self._block = -1, b""
         req = urllib.request.Request(url, headers={"Range": "bytes=0-0", "User-Agent": "metadata-scrubber-research"})
         with urllib.request.urlopen(req, timeout=60) as r:
             self.size = int(r.headers["Content-Range"].split("/")[1])
@@ -75,28 +78,13 @@ class RangeFile(io.RawIOBase):
         return self.pos
 
     def read(self, n=-1):
-        if n < 0:
+        if n < 0 or n > self.size - self.pos:  # -1 means "to the end"
             n = self.size - self.pos
-        n = min(n, self.size - self.pos)
         if n <= 0:
             return b""
-        if n >= BLOCK:  # large reads (PDF bodies) go straight to the network
-            data = self._get(self.pos, n)
-        else:  # small reads (headers, central directory) share an aligned block cache
-            start = self.pos // BLOCK * BLOCK
-            if start != self._block_start or self.pos + n > start + len(self._block):
-                self._block_start, self._block = start, self._get(start, BLOCK * 2)
-            off = self.pos - self._block_start
-            data = self._block[off:off + n]
-            if len(data) < n:
-                data = self._get(self.pos, n)
+        data = self._get(self.pos, n)
         self.pos += len(data)
         return data
-
-    def readinto(self, b):
-        data = self.read(len(b))
-        b[:len(data)] = data
-        return len(data)
 
 
 def sha256(path: Path) -> str:
@@ -138,7 +126,8 @@ def fetch_zip(zip_name: str, rows: list) -> dict:
                 stats["ok"] += 1
     except Exception as e:
         print(f"  {zip_name}: {type(e).__name__}: {e}", file=sys.stderr)
-        stats["error"] += len(todo) - stats["ok"]
+        # The rest of this zip's files were never tried.
+        stats["error"] += len(todo) - stats["ok"] - stats["missing"] - stats["bad_hash"]
     return stats
 
 

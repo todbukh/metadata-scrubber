@@ -100,13 +100,18 @@ class Polite:
                 self.robots[base] = rp
         return rp.can_fetch(USER_AGENT, url)
 
+    def wait_turn(self, host: str):
+        """Sleep until HOST_DELAY seconds have passed since the last request to host.
+        Call it while holding host_locks[host], so threads take turns per host."""
+        wait = self.last[host] + HOST_DELAY - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        self.last[host] = time.time()
+
     def get_html(self, url: str):
         host = urllib.parse.urlsplit(url).netloc
         with self.host_locks[host]:
-            wait = self.last[host] + HOST_DELAY - time.time()
-            if wait > 0:
-                time.sleep(wait)
-            self.last[host] = time.time()
+            self.wait_turn(host)
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 if "html" not in r.headers.get("Content-Type", ""):

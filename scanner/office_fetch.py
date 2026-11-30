@@ -30,7 +30,6 @@ import io
 import re
 import sys
 import threading
-import time
 import urllib.parse
 import urllib.request
 import zipfile
@@ -96,10 +95,7 @@ def request_url(url: str) -> str:
 def download(url: str, polite: Polite):
     host = urllib.parse.urlsplit(url).netloc
     with polite.host_locks[host]:
-        wait = polite.last[host] + 1.0 - time.time()
-        if wait > 0:
-            time.sleep(wait)
-        polite.last[host] = time.time()
+        polite.wait_turn(host)
         req = urllib.request.Request(request_url(url), headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             data = r.read(MAX_BYTES + 1)

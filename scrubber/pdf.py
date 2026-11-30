@@ -8,7 +8,8 @@ the document kept in the file) and anything we disconnected below.
 What gets removed:
 - the Info dictionary (author, title, creator, producer, dates, ...)
 - the XMP metadata stream (including the xmpMM:History editing log)
-- the trailer /ID (replaced by one computed from the cleaned content)
+- the trailer /ID (the save writes a new one, computed from the cleaned content;
+  without deleting the old one, qpdf would keep its first half)
 - annotations: comments, highlights, sticky notes, ... (links and form fields stay)
 - attached files
 - JavaScript and actions that run automatically (OpenAction, AA)
@@ -28,9 +29,10 @@ def scrub(source, destination):
         remove_annotations(doc)
         remove_attachments(doc)
         remove_javascript(doc)
-        # deterministic_id: make the new /ID from the content, not from the old /ID.
-        # fix_metadata_version=False: otherwise pikepdf may write XMP back.
-        doc.save(destination, deterministic_id=True, fix_metadata_version=False)
+        # The old /ID was deleted, so the save writes a new one. deterministic_id
+        # computes it from the cleaned content (instead of the time), so the same
+        # input always gives the same output file.
+        doc.save(destination, deterministic_id=True)
 
 
 def remove_metadata(doc):
