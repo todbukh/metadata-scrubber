@@ -1,4 +1,7 @@
+import io
 import zipfile
+
+from PIL import ExifTags, Image
 
 from scanner.office import scan
 
@@ -248,3 +251,53 @@ def test_powerpoint_notes_and_hidden_slides(tmp_path):
     assert leaks["pptx_hidden_slides"] == 1
     assert leaks["pptx_slides_with_notes"] == 1  # a slide number alone is not a note
     assert m["pptx:notes:notesSlide1.xml"] == "Don't mention the layoffs"
+
+
+# Embedded media
+
+def jpeg_with_gps():
+    exif = Image.Exif()
+    exif[0x010F] = "Canon"  # Make
+    exif[0x0131] = "Photoshop"  # Software
+    exif.get_ifd(ExifTags.IFD.GPSInfo)[2] = (38.0, 2.0, 0.0)  # GPSLatitude
+    buf = io.BytesIO()
+    Image.new("RGB", (4, 4)).save(buf, "JPEG", exif=exif)
+    return buf.getvalue()
+
+
+def test_media_exif_gps(tmp_path):
+    path = make_office(tmp_path / "a.docx", {"word/media/image1.jpeg": jpeg_with_gps()})
+    result = scan(path)
+    m = result["metadata"]
+    assert m["media:word/media/image1.jpeg:exif:Make"] == "Canon"
+    assert m["media:word/media/image1.jpeg:exif:Software"] == "Photoshop"
+    assert "media:word/media/image1.jpeg:gps:GPSLatitude" in m
+    assert result["leaks"]["office_images_with_exif"] == 1
+    assert result["leaks"]["office_images_with_gps"] == 1
+
+
+SLIDE_WITH_PICTURES = f"""<p:sld {P} {A}
+    xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <p:blipFill><a:blip r:embed="rId1"/><a:srcRect l="10000" r="5000"/></p:blipFill>
+  <p:blipFill><a:blip r:embed="rId2"/><a:srcRect/></p:blipFill>
+</p:sld>"""
+
+SLIDE_RELS = f"""<Relationships {RELS}>
+  <Relationship Id="rId1" Target="../media/image1.png"/>
+  <Relationship Id="rId2" Target="../media/image2.png"/>
+</Relationships>"""
+
+
+def test_media_cropped(tmp_path):
+    png = io.BytesIO()
+    Image.new("RGB", (4, 4)).save(png, "PNG")
+    path = make_office(tmp_path / "a.pptx", {
+        "ppt/slides/slide1.xml": SLIDE_WITH_PICTURES,
+        "ppt/slides/_rels/slide1.xml.rels": SLIDE_RELS,
+        "ppt/media/image1.png": png.getvalue(),
+        "ppt/media/image2.png": png.getvalue(),
+    })
+    result = scan(path)
+    assert result["metadata"]["media:ppt/media/image1.png:cropped"] == "yes"
+    assert result["metadata"]["media:ppt/media/image2.png:cropped"] == "no"
+    assert result["leaks"]["office_cropped_images"] == 1

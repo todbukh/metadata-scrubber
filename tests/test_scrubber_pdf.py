@@ -51,6 +51,7 @@ def test_scrubbed_pdf_scans_clean(tmp_path):
         "pdf_signatures": False,
         "pdf_attachments": False,
         "pdf_images_with_metadata": 0,
+        "pdf_fake_redactions": 0,
     }
     assert list(after["metadata"]) == ["trailer:ID"]  # a new one, see the next test
 

@@ -12,9 +12,12 @@ don't have to spell out the long namespace URLs. The exception is Word's tracked
 changes: drawings inside a document also have a "moveTo" element (a:moveTo).
 """
 
+import io
+import posixpath
 import zipfile
 
 from lxml import etree
+from PIL import ExifTags, Image
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -66,6 +69,7 @@ def scan(path):
         scan_properties(z, names, metadata)
         scan_relationships(z, names, metadata, leaks)
         scan_common(z, names, metadata, leaks)
+        scan_media(z, names, metadata, leaks)
         if "word/document.xml" in names:
             scan_word(z, names, metadata, leaks)
         if "xl/workbook.xml" in names:
@@ -136,6 +140,66 @@ def scan_common(z, names, metadata, leaks):
         if printer:
             metadata[f"printer#{i}"] = printer
     leaks["printer_settings"] = len(printers)
+
+
+def scan_media(z, names, metadata, leaks):
+    """Images in */media/: their EXIF (camera, GPS, dates, software, thumbnail)
+    and whether they are cropped. Cropping only hides part of the picture on
+    screen; the full original image is still stored in the file."""
+    images = [n for n in names if "/media/" in n]
+    cropped = find_cropped(z, names)
+    with_exif = 0
+    with_gps = 0
+    for name in images:
+        metadata[f"media:{name}:cropped"] = "yes" if name in cropped else "no"
+        try:
+            exif = Image.open(io.BytesIO(z.read(name))).getexif()
+        except Exception:  # not an image Pillow can read (e.g. .emf, .wmf)
+            continue
+        if not exif:
+            continue
+        with_exif += 1
+        for tag, value in exif.items():
+            metadata[f"media:{name}:exif:{ExifTags.TAGS.get(tag, tag)}"] = str(value)
+        # Dates are in the Exif sub-IFD, GPS in its own IFD, and the thumbnail in IFD1.
+        for tag, value in exif.get_ifd(ExifTags.IFD.Exif).items():
+            metadata[f"media:{name}:exif:{ExifTags.TAGS.get(tag, tag)}"] = str(value)
+        gps = exif.get_ifd(ExifTags.IFD.GPSInfo)
+        if gps:
+            with_gps += 1
+            for tag, value in gps.items():
+                metadata[f"media:{name}:gps:{ExifTags.GPSTAGS.get(tag, tag)}"] = str(value)
+        if exif.get_ifd(ExifTags.IFD.IFD1):
+            metadata[f"media:{name}:exif:thumbnail"] = "yes"
+    leaks["office_images_with_exif"] = with_exif
+    leaks["office_images_with_gps"] = with_gps
+    leaks["office_cropped_images"] = sum(1 for n in images if n in cropped)
+
+
+def find_cropped(z, names):
+    """Image files shown with a crop. A crop is an <a:srcRect> with a non-zero
+    l/t/r/b; next to it, <a:blip r:embed="rId5"> names the image through the
+    part's relationships file (word/document.xml -> word/_rels/document.xml.rels)."""
+    cropped = set()
+    for part in names:
+        if not part.endswith(".xml"):
+            continue
+        folder, file = posixpath.split(part)
+        rels_part = f"{folder}/_rels/{file}.rels"
+        if rels_part not in names:
+            continue
+        crops = [r for r in parse(z, part).iter("{*}srcRect")
+                 if any(r.get(side, "0") != "0" for side in "ltrb")]
+        if not crops:
+            continue
+        targets = {rel.get("Id"): rel.get("Target") for rel in parse(z, rels_part).iter("{*}Relationship")}
+        for rect in crops:
+            blip = rect.getparent().find("{*}blip")
+            target = targets.get(attr(blip, "embed")) if blip is not None else None
+            if target:
+                # Targets are relative to the part's folder, e.g. "../media/image1.png".
+                cropped.add(posixpath.normpath(posixpath.join(folder, target)))
+    return cropped
 
 
 def scan_word(z, names, metadata, leaks):
