@@ -2,6 +2,5 @@ lxml
 pikepdf
 PyMuPDF
 Pillow
-pandas
 matplotlib
 pytest
