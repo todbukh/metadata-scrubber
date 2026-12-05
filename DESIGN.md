@@ -321,4 +321,3 @@ The tests build small synthetic files in code; they never use the corpus.
 - `pdf_revisions` is a heuristic based on counting `%%EOF` markers.
 - Fake-redaction detection also flags dark banners, table cells and backgrounds with white text on them (13 of the first 200 corpus PDFs were flagged, mostly like this). It misses boxes drawn as images or non-rectangular paths. It adds about 0.5 s per PDF.
 - Office image EXIF is only read from formats Pillow can open, so EMF/WMF images are skipped.
-- Scanner accuracy on a hand-labeled sample: see `results/scanner_validation.md` (`analysis/validate.py`).

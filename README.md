@@ -23,7 +23,6 @@ Published documents often contain more information than what is visible: author 
 | Scrubber: PDF metadata, annotations, attachments, JavaScript, old revisions | Done |
 | Scrubber: image EXIF, flag-only report for risky items | To do |
 | Fake-redaction detection in PDFs, Office image EXIF and crops | Done |
-| Scanner validation on hand-labeled files | Labels to fill in |
 | Verification and comparison with mat2 / exiftool | To do |
 
 ## First results
