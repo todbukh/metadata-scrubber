@@ -33,7 +33,7 @@ Cleaning one file
 | Folder | Contents |
 |--------|----------|
 | `scanner/` | `core.py`, `office.py`, `pdf.py`, `patterns.py` (the scanner) and four data-collection scripts |
-| `scrubber/` | `office.py`, `pdf.py` |
+| `scrubber/` | `office.py`, `pdf.py`, `report.py` |
 | `analysis/` | `survey.py`, `charts.py`, `show_leaks.py`, `pdf_producers.py` |
 | `results/` | Manifests, aggregate CSVs, figures, `leak_examples.md`. `results/raw/` is gitignored |
 | `corpus/` | Downloaded files (gitignored) |
@@ -215,6 +215,9 @@ Only programs with at least 20 files are included.
 
 `__main__.py` picks the PDF scrubber for `.pdf` files and the Office scrubber for everything else.
 Both write a new file and never modify the input.
+Then `report.py` scans the original and the cleaned copy with the scanner and compares them:
+leaks that went down are "removed", leaks still in the cleaned copy are "flagged".
+Risky items (hidden sheets, hidden slides, cropped images, signatures, fake redactions, ...) are never deleted, so they always end up flagged.
 
 ### `office.py`
 
@@ -230,6 +233,8 @@ scrub(source, destination)
 ├─ for each word/*.xml:
 │  ├─ accept_changes()
 │  └─ strip_rsids()
+├─ strip_image_metadata()   JPEG: drop the EXIF / XMP / IPTC segments (no recompression)
+│                           PNG: re-save without metadata (lossless)
 └─ write_package()          {part name: bytes} → ZIP
                             [Content_Types].xml first, every date 1980-01-01
 ```
@@ -309,14 +314,14 @@ The tests build small synthetic files in code; they never use the corpus.
 | `test_core.py` | Type detection by bytes, encrypted files, a folder scan writing JSONL and the error log |
 | `test_patterns.py` | Each pattern, including cases that must not match |
 | `test_office.py`, `test_pdf.py` | Each leak type is detected |
-| `test_scrubber_office.py` | The package round trip, `remove_part` cleanup, a cleaned file scans clean, Accept All Changes gives the expected text, LibreOffice opens the cleaned file |
+| `test_scrubber_office.py` | The package round trip, `remove_part` cleanup, a cleaned file scans clean, Accept All Changes gives the expected text, image EXIF is removed with identical pixels, the report's removed / flagged / signature warning, LibreOffice opens the cleaned file |
 | `test_scrubber_pdf.py` | A cleaned PDF scans clean, gets a new `/ID`, keeps its links, and renders the same pixels |
 
 ## 9. Known limitations
 
 - Accept All Changes handles changes to text, not changes to whole table rows or paragraph marks: a deleted table row is left empty, and paragraphs whose break was deleted are not joined.
 - Excel and PowerPoint comments are neither detected nor removed.
-- The scrubber doesn't yet remove image EXIF, hidden sheets, rows and columns, hidden slides, PDF form values, signatures or layers. These are planned to be flagged in a report instead of deleted.
+- The scrubber doesn't remove PDF form values or layers, or metadata in images inside PDFs.
 - The scanner identifies the format from the file's bytes, but the scrubber uses the extension.
 - `pdf_revisions` is a heuristic based on counting `%%EOF` markers.
 - Fake-redaction detection also flags dark banners, table cells and backgrounds with white text on them (13 of the first 200 corpus PDFs were flagged, mostly like this). It misses boxes drawn as images or non-rectangular paths. It adds about 0.5 s per PDF.

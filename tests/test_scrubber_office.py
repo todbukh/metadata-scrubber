@@ -1,13 +1,17 @@
+import io
 import shutil
 import subprocess
 import zipfile
 
 import pytest
 from lxml import etree
+from PIL import Image
 
 from scanner.office import scan
 from scrubber.office import read_package, remove_part, scrub, write_package
-from tests.test_office import (APP, CORE, CUSTOM, NOTES, P, RELS, SHEET, W, WORKBOOK,
+from scrubber.report import make_report
+from tests.test_office import (APP, CORE, CUSTOM, NOTES, P, RELS, SHEET, SLIDE_RELS,
+                               SLIDE_WITH_PICTURES, W, WORKBOOK, jpeg_with_gps,
                                make_docx, make_office, printer_settings)
 
 TYPES = 'xmlns="http://schemas.openxmlformats.org/package/2006/content-types"'
@@ -143,6 +147,53 @@ def test_scrubbed_excel_has_no_printer_settings(tmp_path):
     found = scan(tmp_path / "clean.xlsx")
     assert found["leaks"]["printer_settings"] == 0
     assert "printer#0" not in found["metadata"]
+
+
+def test_image_exif_removed_and_cropped_image_flagged(tmp_path):
+    png = io.BytesIO()
+    Image.new("RGB", (4, 4), "red").save(png, "PNG")
+    source = make_office(tmp_path / "a.pptx", {
+        "ppt/slides/slide1.xml": SLIDE_WITH_PICTURES,
+        "ppt/slides/_rels/slide1.xml.rels": SLIDE_RELS,
+        "ppt/media/image1.png": png.getvalue(),
+        "ppt/media/image2.png": jpeg_with_gps(),  # a JPEG, despite the name
+    })
+
+    scrub(source, tmp_path / "clean.pptx")
+
+    leaks = scan(tmp_path / "clean.pptx")["leaks"]
+    assert leaks["office_images_with_exif"] == 0
+    assert leaks["office_cropped_images"] == 1  # flagged, not re-cropped
+    # The pictures look the same.
+    before, after = read_package(source), read_package(tmp_path / "clean.pptx")
+    for name in ["ppt/media/image1.png", "ppt/media/image2.png"]:
+        a = Image.open(io.BytesIO(before[name]))
+        b = Image.open(io.BytesIO(after[name]))
+        assert a.size == b.size
+        assert a.tobytes() == b.tobytes()
+
+    report = make_report(source, tmp_path / "clean.pptx")
+    assert report["removed"]["office_images_with_exif"] == 1
+    assert report["flagged"]["office_cropped_images"] == 1
+    assert report["warnings"] == []
+
+
+def test_report_flags_hidden_sheet_and_warns_about_signature(tmp_path):
+    source = make_office(tmp_path / "a.xlsx", {
+        "xl/workbook.xml": WORKBOOK,
+        "xl/worksheets/sheet1.xml": SHEET,
+        "xl/printerSettings/printerSettings1.bin": printer_settings("HP"),
+        "_xmlsignatures/sig1.xml": "<Signature/>",
+    })
+    scrub(source, tmp_path / "clean.xlsx")
+
+    report = make_report(source, tmp_path / "clean.xlsx")
+
+    assert report["removed"]["printer_settings"] == 1
+    assert "printer_settings" not in report["flagged"]
+    assert report["flagged"]["excel_hidden_sheets"] == 1
+    assert "office_signatures" in report["flagged"]
+    assert "digitally signed" in report["warnings"][0]
 
 
 # The cleaned file must still open

@@ -74,11 +74,26 @@ It has three sections:
 ## Clean a file
 
 ```bash
-python -m scrubber report.docx report-clean.docx
+python -m scrubber report.docx -o report-clean.docx --report report.json
 ```
 
 The scrubber writes a cleaned copy and never changes the original file.
 It picks the PDF scrubber for `.pdf` files and the Office scrubber for everything else.
+It then prints what was removed and what was only flagged (`--report` is optional and also saves this as JSON):
+
+```
+Removed
+  metadata_values: 24
+  word_rsids: 40
+
+Flagged (left in the file, check by hand)
+  external_relationships: 1
+```
+
+Flagged items are left in because removing them could change what the document shows or how it works:
+hidden sheets, rows and columns, hidden slides, external links, pivot caches, hyperlinks, cropped images, signatures and fake redactions.
+If the original file is digitally signed, the report warns that cleaning breaks the signature.
+
 To see what is left, run `show_leaks.py` on the cleaned copy. For the example above:
 
 ```
@@ -97,7 +112,7 @@ What gets removed:
 
 | Format | Removed |
 |--------|---------|
-| All Office | Document properties (author, company, dates, ...), custom properties, printer settings, ZIP timestamps |
+| All Office | Document properties (author, company, dates, ...), custom properties, printer settings, ZIP timestamps, EXIF / XMP / thumbnails in JPEG and PNG images |
 | Word | Tracked changes (accepted, as with "Accept All Changes"), comments, reviewer accounts, rsids, attached template |
 | PowerPoint | Speaker notes |
 | PDF | Info dictionary, XMP metadata, the document ID, comments and other annotations, attached files, JavaScript, actions that run on opening, earlier saved versions |
@@ -105,13 +120,9 @@ What gets removed:
 What is kept: all visible content, including hyperlinks, embedded objects, and links and form fields in PDFs.
 
 Not removed yet:
-- metadata inside embedded images (EXIF, GPS)
-- hidden Excel sheets, rows and columns
-- hidden slides
 - Excel and PowerPoint comments
-- PDF form field values, signatures and layers
-
-Cleaning a digitally signed PDF invalidates the signature.
+- PDF form field values and layers
+- metadata inside images in PDFs
 
 ## Scan many files
 
@@ -139,7 +150,7 @@ Each line has these fields:
 
 | Format | Keys |
 |--------|------|
-| All Office | `external_relationships`, `embedded_objects`, `printer_settings`, `office_images_with_exif`, `office_images_with_gps`, `office_cropped_images` |
+| All Office | `external_relationships`, `embedded_objects`, `printer_settings`, `office_signatures`, `office_images_with_exif`, `office_images_with_gps`, `office_cropped_images` |
 | Word | `word_insertions`, `word_deletions`, `word_moves_from`, `word_moves_to`, `word_format_changes`, `word_paragraph_changes`, `word_comments`, `word_resolved_comments`, `word_rsids` |
 | Excel | `excel_hidden_sheets`, `excel_very_hidden_sheets`, `excel_hidden_rows`, `excel_hidden_columns`, `excel_external_links`, `excel_pivot_caches`, `excel_defined_names` |
 | PowerPoint | `pptx_slides_with_notes`, `pptx_hidden_slides` |

@@ -141,6 +141,9 @@ def scan_common(z, names, metadata, leaks):
             metadata[f"printer#{i}"] = printer
     leaks["printer_settings"] = len(printers)
 
+    # Digital signatures are stored in the _xmlsignatures/ folder.
+    leaks["office_signatures"] = any(n.startswith("_xmlsignatures/") for n in names)
+
 
 def scan_media(z, names, metadata, leaks):
     """Images in */media/: their EXIF (camera, GPS, dates, software, thumbnail)

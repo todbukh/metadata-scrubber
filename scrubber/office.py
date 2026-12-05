@@ -17,12 +17,16 @@ What gets removed:
 - the attached Word template
 - printer settings
 - Word tracked changes (all accepted, like Word's "Accept All Changes")
+- EXIF / XMP / thumbnails in embedded JPEG and PNG images (the pictures are not recompressed)
+  (cropped images are only flagged in the report, not re-cropped)
 """
 
+import io
 import posixpath
 import zipfile
 
 from lxml import etree
+from PIL import Image
 
 from scanner.office import PARSER, W
 
@@ -65,6 +69,9 @@ def scrub(source, destination):
         accept_changes(root)
         strip_rsids(root)
         write_xml(parts, name, root)
+    for name in parts:
+        if "/media/" in name:
+            parts[name] = strip_image_metadata(parts[name])
 
     write_package(parts, destination)
 
@@ -216,3 +223,45 @@ def strip_rsids(root):
                 del el.attrib[key]
     for el in root.findall(W + "rsids"):
         root.remove(el)
+
+
+def strip_image_metadata(data):
+    """Remove EXIF / XMP / thumbnails from a JPEG or PNG. Other formats
+    (.emf, .gif, ...) are returned unchanged."""
+    if data.startswith(b"\xff\xd8"):
+        return strip_jpeg(data)
+    try:
+        image = Image.open(io.BytesIO(data))
+    except Exception:  # not an image Pillow can read
+        return data
+    if image.format != "PNG":
+        return data
+    # PNG is lossless, so re-saving gives the same pixels. Pillow only writes
+    # EXIF and text chunks when asked to; the color profile is kept.
+    out = io.BytesIO()
+    image.save(out, "PNG", icc_profile=image.info.get("icc_profile"))
+    return out.getvalue()
+
+
+# JPEG segments that hold metadata: APP1 (EXIF with its thumbnail, and XMP),
+# APP13 (Photoshop / IPTC) and COM (comments).
+JPEG_METADATA = {0xE1, 0xED, 0xFE}
+
+
+def strip_jpeg(data):
+    """A JPEG is a list of segments: 0xFF, a marker byte, a 2-byte length, then
+    the content. We copy every segment except the metadata ones, up to the
+    start of the image data (marker 0xDA), and then the rest unchanged.
+    Re-saving with Pillow would compress the picture again and change pixels;
+    this way the picture itself is not touched."""
+    out = bytearray(data[:2])
+    i = 2
+    while i + 4 <= len(data) and data[i] == 0xFF:
+        marker = data[i + 1]
+        if marker == 0xDA:  # start of the image data
+            break
+        end = i + 2 + int.from_bytes(data[i + 2:i + 4], "big")
+        if marker not in JPEG_METADATA:
+            out += data[i:end]
+        i = end
+    return bytes(out + data[i:])
