@@ -13,7 +13,6 @@ attachment names, and metadata found inside embedded images.
   pdf_javascript            yes/no
   pdf_signatures            yes/no
   pdf_images_with_metadata  count of images that carry EXIF or XMP
-  pdf_fake_redactions       count of dark filled boxes with readable text under them
 """
 
 import io
@@ -21,7 +20,6 @@ import logging
 import warnings
 
 import pikepdf
-import pymupdf
 from lxml import etree
 from PIL import ExifTags, Image
 
@@ -65,7 +63,6 @@ def scan(path):
 
         scan_objects(doc, metadata, leaks)
 
-    leaks["pdf_fake_redactions"] = find_fake_redactions(path, metadata)
     return {"metadata": metadata, "leaks": leaks}
 
 
@@ -216,37 +213,3 @@ def scan_image(image, prefix, metadata):
                 metadata[prefix + "exif:GPS"] = str(dict(gps))
 
     return len(metadata) > before
-
-
-def find_fake_redactions(path, metadata):
-    """A "fake redaction" is a black box drawn over text that is still in the
-    file, so it can be copied or extracted. For every dark filled rectangle we
-    check whether any text can still be extracted from under it.
-
-    Only the page, position and number of characters are recorded, never the
-    hidden text itself. Known limitation: dark table borders, bars and
-    backgrounds with (white) text on them are also counted."""
-    found = 0
-    with pymupdf.open(path) as doc:
-        for page in doc:
-            # Filled rectangles that are dark (black, or nearly black).
-            boxes = [d["rect"] for d in page.get_drawings()
-                     if d.get("fill") and max(d["fill"]) <= 0.2]
-            if not boxes:
-                continue
-            # The center of every character on the page that can be extracted.
-            centers = [pymupdf.Point((ch["bbox"][0] + ch["bbox"][2]) / 2, (ch["bbox"][1] + ch["bbox"][3]) / 2)
-                       for block in page.get_text("rawdict")["blocks"]
-                       for line in block.get("lines", [])
-                       for span in line["spans"]
-                       for ch in span["chars"] if not ch["c"].isspace()]
-            for rect in boxes:
-                # A character is "under" the box if its center is inside it. This
-                # ignores thin lines (underlines, rules) that only touch the text.
-                chars = sum(1 for c in centers if c in rect)
-                if chars:
-                    x0, y0, x1, y1 = (round(v) for v in rect)
-                    metadata[f"fake_redaction#{found}"] = (
-                        f"page {page.number + 1}, box ({x0}, {y0}, {x1}, {y1}), {chars} characters")
-                    found += 1
-    return found

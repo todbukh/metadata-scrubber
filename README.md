@@ -21,8 +21,8 @@ Published documents often contain more information than what is visible: author 
 | Survey, charts, leak examples | Done |
 | Scrubber: Office properties, comments, tracked changes, rsids, notes, printers | Done |
 | Scrubber: PDF metadata, annotations, attachments, JavaScript, old revisions | Done |
-| Scrubber: image EXIF, flag-only report for risky items | To do |
-| Fake-redaction detection in PDFs, Office image EXIF and crops | Done |
+| Office image EXIF and crop detection | Done |
+| Scrubber: image EXIF, flag-only report for risky items | Done |
 | Verification and comparison with mat2 / exiftool | To do |
 
 ## First results
@@ -38,6 +38,15 @@ From 2,375 documents (run of 2026-11-29, 0 scan errors):
 
 Other findings: 12% of PDFs still contain earlier versions of themselves, 12% contain images with their own EXIF or XMP metadata, 65% of spreadsheets name the printer they were last printed on (often an internal print server), and 41% of slide decks contain speaker notes.
 `results/leak_examples.md` describes five real cases, and the charts are in `results/figures/`.
+
+## Out of scope: badly redacted PDFs
+
+A common PDF leak is a "redaction" that only draws a black box over text, leaving the text in the file where it can be copied out.
+We tried to detect this and dropped it, because a PDF has no idea what a redaction is: the box is just a dark filled rectangle, drawn the same way as a banner, a table header, a chart bar or a dark page background.
+Checking which text lies under a dark rectangle flagged 180 of the 2,000 PDFs, but nearly all of that text was white text on dark backgrounds or text drawn on top of the box, so it was visible anyway.
+Telling it apart means rendering each page to see what is actually covered. Even after that, every remaining case we looked at was a layout element, not a redaction.
+Boxes that are part of an image, or pages that are scanned images, cannot be checked this way at all.
+Fixing a bad redaction would also mean deleting text from the page, which goes against the scrubber's rule of never changing the visible document.
 
 ## Documents
 

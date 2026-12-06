@@ -169,7 +169,6 @@ Tracked changes use the exact Word namespace, because drawings have their own un
 | `scan_objects` | One pass over every object, looking for JavaScript, signatures, embedded files and images |
 | `dictionaries_in` | Yields an object and every dictionary written directly inside it |
 | `scan_image` | An image's own XMP, plus EXIF and GPS if it's a JPEG (read with Pillow) |
-| `find_fake_redactions` | With PyMuPDF: dark filled rectangles that have extractable characters under them (character center inside the box). Records page, box and character count, never the text |
 
 `scan_objects` checks every object instead of following the specific paths where JavaScript can be stored.
 It's simpler, and it can't miss a location.
@@ -217,7 +216,7 @@ Only programs with at least 20 files are included.
 Both write a new file and never modify the input.
 Then `report.py` scans the original and the cleaned copy with the scanner and compares them:
 leaks that went down are "removed", leaks still in the cleaned copy are "flagged".
-Risky items (hidden sheets, hidden slides, cropped images, signatures, fake redactions, ...) are never deleted, so they always end up flagged.
+Risky items (hidden sheets, hidden slides, cropped images, signatures, ...) are never deleted, so they always end up flagged.
 
 ### `office.py`
 
@@ -324,5 +323,4 @@ The tests build small synthetic files in code; they never use the corpus.
 - The scrubber doesn't remove PDF form values or layers, or metadata in images inside PDFs.
 - The scanner identifies the format from the file's bytes, but the scrubber uses the extension.
 - `pdf_revisions` is a heuristic based on counting `%%EOF` markers.
-- Fake-redaction detection also flags dark banners, table cells and backgrounds with white text on them (13 of the first 200 corpus PDFs were flagged, mostly like this). It misses boxes drawn as images or non-rectangular paths. It adds about 0.5 s per PDF.
 - Office image EXIF is only read from formats Pillow can open, so EMF/WMF images are skipped.

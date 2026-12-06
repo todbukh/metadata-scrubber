@@ -1,7 +1,6 @@
 import io
 
 import pikepdf
-import pymupdf
 from PIL import Image
 from pikepdf import Array, Dictionary, Name
 
@@ -133,7 +132,6 @@ def test_clean_pdf_has_no_leaks(tmp_path):
         "pdf_signatures": False,
         "pdf_attachments": False,
         "pdf_images_with_metadata": 0,
-        "pdf_fake_redactions": 0,
     }
 
 
@@ -220,27 +218,3 @@ def test_xmp_with_undeclared_prefix(tmp_path):
         b'<x:xmpmeta xmlns:x="adobe:ns:meta/"><xmp:MetadataDate>2021-05-01</xmp:MetadataDate></x:xmpmeta>')
     doc.save(tmp_path / "a.pdf", fix_metadata_version=False)  # otherwise pikepdf rewrites the XMP
     assert scan(tmp_path / "a.pdf")["metadata"]["xmp:xmp:MetadataDate"] == "2021-05-01"
-
-
-def test_fake_redaction(tmp_path):
-    """A black box drawn over text: the text is still there."""
-    doc = pymupdf.open()
-    page = doc.new_page()
-    page.insert_text((72, 100), "Social Security Number 123-45-6789")
-    page.draw_rect(pymupdf.Rect(60, 85, 350, 105), color=(0, 0, 0), fill=(0, 0, 0))
-    doc.save(tmp_path / "fake.pdf")
-    result = scan(tmp_path / "fake.pdf")
-    assert result["leaks"]["pdf_fake_redactions"] == 1
-    assert result["metadata"]["fake_redaction#0"].startswith("page 1, box (60, 85, 350, 105)")
-    assert "123-45" not in str(result["metadata"])  # the hidden text is not stored
-
-
-def test_real_redaction_not_flagged(tmp_path):
-    """A real redaction removes the text and then draws the black box."""
-    doc = pymupdf.open()
-    page = doc.new_page()
-    page.insert_text((72, 100), "Social Security Number 123-45-6789")
-    page.add_redact_annot(pymupdf.Rect(60, 85, 350, 105), fill=(0, 0, 0))
-    page.apply_redactions()
-    doc.save(tmp_path / "real.pdf")
-    assert scan(tmp_path / "real.pdf")["leaks"]["pdf_fake_redactions"] == 0

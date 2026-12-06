@@ -91,7 +91,7 @@ Flagged (left in the file, check by hand)
 ```
 
 Flagged items are left in because removing them could change what the document shows or how it works:
-hidden sheets, rows and columns, hidden slides, external links, pivot caches, hyperlinks, cropped images, signatures and fake redactions.
+hidden sheets, rows and columns, hidden slides, external links, pivot caches, hyperlinks, cropped images and signatures.
 If the original file is digitally signed, the report warns that cleaning breaks the signature.
 
 To see what is left, run `show_leaks.py` on the cleaned copy. For the example above:
@@ -154,7 +154,7 @@ Each line has these fields:
 | Word | `word_insertions`, `word_deletions`, `word_moves_from`, `word_moves_to`, `word_format_changes`, `word_paragraph_changes`, `word_comments`, `word_resolved_comments`, `word_rsids` |
 | Excel | `excel_hidden_sheets`, `excel_very_hidden_sheets`, `excel_hidden_rows`, `excel_hidden_columns`, `excel_external_links`, `excel_pivot_caches`, `excel_defined_names` |
 | PowerPoint | `pptx_slides_with_notes`, `pptx_hidden_slides` |
-| PDF | `pdf_revisions` (number of saves; more than 1 means earlier versions are inside), `pdf_annotations`, `pdf_form_fields`, `pdf_attachments`, `pdf_optional_content`, `pdf_javascript`, `pdf_signatures`, `pdf_images_with_metadata`, `pdf_fake_redactions` (dark boxes with text still under them) |
+| PDF | `pdf_revisions` (number of saves; more than 1 means earlier versions are inside), `pdf_annotations`, `pdf_form_fields`, `pdf_attachments`, `pdf_optional_content`, `pdf_javascript`, `pdf_signatures`, `pdf_images_with_metadata` |
 
 ### Pattern categories
 

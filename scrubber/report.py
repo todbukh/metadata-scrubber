@@ -1,9 +1,8 @@
 """Report of what the scrubber removed and what it only flagged.
 
 Some things are risky to remove automatically (hidden sheets, rows and columns,
-hidden slides, external links, pivot caches, cropped images, signatures, fake
-redactions, ...), because removing them could change what the document shows
-or how it works. The scrubber leaves them in and this report flags them.
+hidden slides, external links, pivot caches, cropped images, signatures, ...),
+because removing them could change what the document shows or how it works. The scrubber leaves them in and this report flags them.
 
 The report is built with the scanner: scan the original, scan the cleaned copy,
 and compare the leak counts.
